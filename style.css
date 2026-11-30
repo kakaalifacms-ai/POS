@@ -739,3 +739,153 @@ button:disabled {
     font-size: 16px;
   }
 }
+
+/* =====================================
+   18. STOK PRODUK
+===================================== */
+
+.stok-menu {
+  display: block;
+  color: #64748b;
+  font-size: 13px;
+  margin: 5px 0 10px;
+}
+
+
+/* =====================================
+   19. RINCIAN TAGIHAN
+===================================== */
+
+.rincian-tagihan {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.rincian-tagihan div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rincian-tagihan span {
+  color: #64748b;
+}
+
+.rincian-tagihan strong {
+  color: #334155;
+}
+
+
+/* =====================================
+   20. INFORMASI PROMOSI
+===================================== */
+
+.info-promosi {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  color: #c2410c;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+
+/* =====================================
+   21. DASHBOARD LAPORAN
+===================================== */
+
+.laporan-panel {
+  margin-top: 25px;
+}
+
+.filter-laporan {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-laporan label {
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.filter-laporan select {
+  padding: 12px;
+  border: 1px solid #fed7aa;
+  border-radius: 9px;
+  background: white;
+  font-size: 14px;
+}
+
+.filter-laporan select:focus {
+  outline: none;
+  border-color: #f97316;
+}
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dashboard-card {
+  padding: 16px;
+  border-radius: 12px;
+  background: #fff7ed;
+  border: 1px solid #fed7aa;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dashboard-card span {
+  color: #64748b;
+  font-size: 13px;
+}
+
+.dashboard-card strong {
+  color: #ea580c;
+  font-size: 18px;
+  overflow-wrap: anywhere;
+}
+
+.subheading {
+  margin: 25px 0 12px;
+  color: #ea580c;
+}
+
+
+/* =====================================
+   22. RESPONSIVE DASHBOARD
+===================================== */
+
+@media (max-width: 400px) {
+
+  .dashboard-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-card {
+    padding: 13px;
+  }
+
+}
+ .btn-kelola {
+  display: inline-block;
+  padding: 10px 16px;
+  margin: 10px 0;
+  background: #f97316;
+  color: white;
+  text-decoration: none;
+  border-radius: 10px;
+  font-weight: bold;
+}
+
+.btn-kelola:hover {
+  background: #ea580c;
+}
