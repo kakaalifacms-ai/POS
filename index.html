@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,7 +10,6 @@
 
 <div class="container">
 
-  <!-- HEADER -->
   <header class="header">
     <div>
       <h1>🛒 Kasir Cemerlang</h1>
@@ -20,7 +18,6 @@
     <span class="status-online">● Aktif</span>
   </header>
 
-  <!-- SALDO -->
   <section class="saldo-box">
     <div class="saldo-header">
       <span>💳 Saldo Kasir</span>
@@ -35,26 +32,42 @@
     </div>
   </section>
 
-  <!-- MENU -->
-  <h3 class="judul-menu">📚✏️Toko Alat Tulis & Perlengkapan Belajar </h3>
+ <a href="kelola.html" class="btn-kelola">
+  ⚙️ Kelola Menu
+</a>
 
-  <!-- MENU OTOMATIS DARI FIREBASE -->
+  <h3 class="judul-menu">📚✏️ Toko Alat Tulis & Perlengkapan Belajar</h3>
+
   <div id="menu-grid" class="menu-grid">
     <p class="keranjang-kosong">Memuat menu...</p>
   </div>
 
-  <!-- KERANJANG -->
   <section class="keranjang-box">
     <h3>🛒 Keranjang Belanja</h3>
 
     <div id="daftar-keranjang">
       <p class="keranjang-kosong">Belum ada pesanan.</p>
     </div>
+
+    <div id="info-promosi" class="info-promosi">
+      🎁 Beli minimal 10 barang, diskon otomatis 10%.
+    </div>
   </section>
 
-  <!-- TOTAL -->
   <section class="summary-box">
     <h3>Total Tagihan</h3>
+
+    <div class="rincian-tagihan">
+      <div>
+        <span>Subtotal</span>
+        <strong id="subtotal-harga">Rp0</strong>
+      </div>
+
+      <div>
+        <span>Diskon</span>
+        <strong id="diskon-harga">Rp0</strong>
+      </div>
+    </div>
 
     <div id="total-harga" class="total-teks">Rp0</div>
 
@@ -69,9 +82,7 @@
     </div>
   </section>
 
-  <!-- QR -->
   <section id="qr-section" class="qr-section hidden">
-
     <h3>📱 Pembayaran QR</h3>
 
     <p class="id-label">ID Transaksi</p>
@@ -88,12 +99,56 @@
     <p class="qr-info">
       QR ini berisi ID transaksi untuk konfirmasi pembayaran.
     </p>
+  </section>
 
+  <section class="panel laporan-panel">
+    <h2>📊 Dashboard Penjualan</h2>
+
+    <div class="filter-laporan">
+      <label for="filter-periode">Periode laporan</label>
+      <select id="filter-periode">
+        <option value="hari">Hari ini</option>
+        <option value="minggu">7 hari terakhir</option>
+        <option value="bulan">30 hari terakhir</option>
+        <option value="semua">Semua tanggal</option>
+      </select>
+    </div>
+
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <span>Transaksi berhasil</span>
+        <strong id="laporan-transaksi">0</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>Total penjualan</span>
+        <strong id="laporan-penjualan">Rp0</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>Total modal barang</span>
+        <strong id="laporan-modal">Rp0</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>Keuntungan</span>
+        <strong id="laporan-keuntungan">Rp0</strong>
+      </div>
+
+      <div class="dashboard-card">
+        <span>Margin keuntungan</span>
+        <strong id="laporan-margin">0%</strong>
+      </div>
+    </div>
+
+    <h3 class="subheading">Rincian Produk Terjual</h3>
+    <div id="laporan-produk">
+      <p class="keranjang-kosong">Memuat laporan...</p>
+    </div>
   </section>
 
 </div>
 
-<!-- NOTIFIKASI -->
 <div id="notifikasi-kasir" class="notifikasi hidden"></div>
 
 <script type="module" src="main.js"></script>

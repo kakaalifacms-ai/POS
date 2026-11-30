@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,17 +10,15 @@
 
 <div class="container">
 
-  <!-- HEADER -->
   <header class="topbar">
     <div>
       <h1>CRUD Menu</h1>
-      <p>Manajemen menu Kasir Cemerlang</p>
+      <p>Manajemen produk Kasir Cemerlang</p>
     </div>
   </header>
 
-  <!-- FORM CRUD -->
   <section class="panel">
-    <h2>Form Menu</h2>
+    <h2>Form Produk</h2>
     <p class="description">
       Tambahkan atau ubah informasi produk.
     </p>
@@ -31,7 +28,7 @@
       <input type="hidden" id="crud-menu-id">
       <input type="hidden" id="crud-gambar-lama">
 
-      <label for="crud-nama">Nama Menu</label>
+      <label for="crud-nama">Nama Produk</label>
       <input
         type="text"
         id="crud-nama"
@@ -39,7 +36,16 @@
         required
       >
 
-      <label for="crud-harga">Harga Menu</label>
+      <label for="crud-harga-modal">Harga Modal</label>
+      <input
+        type="number"
+        id="crud-harga-modal"
+        min="0"
+        placeholder="Contoh: 3000"
+        required
+      >
+
+      <label for="crud-harga">Harga Jual</label>
       <input
         type="number"
         id="crud-harga"
@@ -48,7 +54,16 @@
         required
       >
 
-      <label for="crud-gambar-file">Gambar Menu dari Galeri</label>
+      <label for="crud-stok">Stok Produk</label>
+      <input
+        type="number"
+        id="crud-stok"
+        min="0"
+        placeholder="Contoh: 50"
+        required
+      >
+
+      <label for="crud-gambar-file">Gambar Produk dari Galeri</label>
       <input
         type="file"
         id="crud-gambar-file"
@@ -57,7 +72,7 @@
 
       <div id="preview-container" class="preview-box hidden">
         <p>Pratinjau gambar</p>
-        <img id="crud-preview" alt="Pratinjau gambar menu">
+        <img id="crud-preview" alt="Pratinjau gambar produk">
       </div>
 
       <div class="button-row">
@@ -66,7 +81,7 @@
           id="btn-simpan-crud"
           class="btn-primary"
         >
-          Simpan Menu
+          Simpan Produk
         </button>
 
         <button
@@ -81,19 +96,14 @@
     </form>
   </section>
 
-  <!-- DATA MENU -->
   <section class="panel">
-    <div class="section-heading">
-      <div>
-        <h2>Data Menu</h2>
-        <p class="description">
-          Daftar produk yang tersimpan di database.
-        </p>
-      </div>
-    </div>
+    <h2>Data Produk</h2>
+    <p class="description">
+      Daftar produk yang tersimpan di database.
+    </p>
 
     <div id="daftar-crud-menu">
-      <p class="loading-text">Memuat menu...</p>
+      <p class="loading-text">Memuat produk...</p>
     </div>
   </section>
 

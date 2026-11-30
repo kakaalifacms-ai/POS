@@ -1,7 +1,6 @@
-
-/* =====================================
-   1. IMPORT FIREBASE
-===================================== */
+// ==========================================
+// 1. IMPORT FIREBASE
+// ==========================================
 
 import { initializeApp } from
 "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
@@ -18,12 +17,15 @@ import {
 "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
 
-/* =====================================
-   2. FIREBASE CONFIG
-===================================== */
+// ==========================================
+// 2. FIREBASE CONFIG
+// ==========================================
+
+// Gunakan konfigurasi Firebase yang sama persis
+// dengan main.js.
 
 const firebaseConfig = {
-  apiKey: "AIzaSyA1i6Tvw61wzc6-2MVmcWXfZ17DYw7u4",
+  apiKey: "GUNAKAN_API_KEY_FIREBASE_GURU_YANG_VALID",
   authDomain: "rpl25-b6db4.firebaseapp.com",
   projectId: "rpl25-b6db4",
   storageBucket: "rpl25-b6db4.firebasestorage.app",
@@ -35,23 +37,25 @@ const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
 
 
-/* =====================================
-   3. REFERENSI COLLECTION
-===================================== */
+// ==========================================
+// 3. REFERENSI COLLECTION
+// ==========================================
 
-// Koleksi khusus menu Kaka
 const menuRef = collection(db, "menu_kaka");
 
 
-/* =====================================
-   4. ELEMENT HTML
-===================================== */
+// ==========================================
+// 4. ELEMENT HTML
+// ==========================================
 
 const formMenu = document.getElementById("form-crud-menu");
 
 const inputId = document.getElementById("crud-menu-id");
 const inputNama = document.getElementById("crud-nama");
+const inputHargaModal = document.getElementById("crud-harga-modal");
 const inputHarga = document.getElementById("crud-harga");
+const inputStok = document.getElementById("crud-stok");
+
 const inputGambar = document.getElementById("crud-gambar-file");
 const inputGambarLama = document.getElementById("crud-gambar-lama");
 
@@ -63,32 +67,35 @@ const btnSimpan = document.getElementById("btn-simpan-crud");
 const btnBersihkan = document.getElementById("btn-batal-edit");
 
 
-/* =====================================
-   5. DATA MENU
-===================================== */
+// ==========================================
+// 5. STATE
+// ==========================================
 
 let daftarMenuData = [];
 let gambarBaru = "";
 
 
-/* =====================================
-   6. FORMAT RUPIAH
-===================================== */
+// ==========================================
+// 6. FORMAT RUPIAH
+// ==========================================
 
 function formatRupiah(angka) {
+
   return new Intl.NumberFormat("id-ID", {
     style: "currency",
     currency: "IDR",
     maximumFractionDigits: 0
-  }).format(angka);
+  }).format(Number(angka || 0));
+
 }
 
 
-/* =====================================
-   7. ESCAPE HTML
-===================================== */
+// ==========================================
+// 7. ESCAPE HTML
+// ==========================================
 
 function escapeHTML(teks) {
+
   return String(teks ?? "").replace(/[&<>"']/g, karakter => ({
     "&": "&amp;",
     "<": "&lt;",
@@ -96,22 +103,26 @@ function escapeHTML(teks) {
     '"': "&quot;",
     "'": "&#039;"
   })[karakter]);
+
 }
 
 
-/* =====================================
-   8. KOMPRES GAMBAR
-===================================== */
+// ==========================================
+// 8. KOMPRES GAMBAR
+// ==========================================
 
 function kompresGambar(file) {
+
   return new Promise((resolve, reject) => {
 
     const reader = new FileReader();
 
     reader.onload = () => {
+
       const img = new Image();
 
       img.onload = () => {
+
         const canvas = document.createElement("canvas");
 
         const batas = 400;
@@ -120,11 +131,15 @@ function kompresGambar(file) {
         let tinggi = img.height;
 
         if (lebar > tinggi && lebar > batas) {
+
           tinggi = tinggi * (batas / lebar);
           lebar = batas;
+
         } else if (tinggi > batas) {
+
           lebar = lebar * (batas / tinggi);
           tinggi = batas;
+
         }
 
         canvas.width = lebar;
@@ -134,9 +149,8 @@ function kompresGambar(file) {
 
         ctx.drawImage(img, 0, 0, lebar, tinggi);
 
-        resolve(
-          canvas.toDataURL("image/jpeg", 0.7)
-        );
+        resolve(canvas.toDataURL("image/jpeg", 0.7));
+
       };
 
       img.onerror = () => reject(
@@ -144,6 +158,7 @@ function kompresGambar(file) {
       );
 
       img.src = reader.result;
+
     };
 
     reader.onerror = () => reject(
@@ -151,13 +166,15 @@ function kompresGambar(file) {
     );
 
     reader.readAsDataURL(file);
+
   });
+
 }
 
 
-/* =====================================
-   9. PILIH GAMBAR DAN PREVIEW
-===================================== */
+// ==========================================
+// 9. PILIH GAMBAR DAN PREVIEW
+// ==========================================
 
 inputGambar.addEventListener("change", async () => {
 
@@ -166,33 +183,41 @@ inputGambar.addEventListener("change", async () => {
   if (!file) return;
 
   if (!file.type.startsWith("image/")) {
+
     alert("File harus berupa gambar!");
     inputGambar.value = "";
     return;
+
   }
 
   if (file.size > 5 * 1024 * 1024) {
+
     alert("Ukuran gambar maksimal 5 MB!");
     inputGambar.value = "";
     return;
+
   }
 
   try {
+
     gambarBaru = await kompresGambar(file);
 
     previewGambar.src = gambarBaru;
     previewContainer.classList.remove("hidden");
 
   } catch (error) {
+
     alert(error.message);
     gambarBaru = "";
+
   }
+
 });
 
 
-/* =====================================
-   10. SIMPAN MENU
-===================================== */
+// ==========================================
+// 10. SIMPAN DAN UPDATE PRODUK
+// ==========================================
 
 formMenu.addEventListener("submit", async (event) => {
 
@@ -200,22 +225,54 @@ formMenu.addEventListener("submit", async (event) => {
 
   const id = inputId.value;
   const nama = inputNama.value.trim();
+
+  const hargaModal = Number(inputHargaModal.value);
   const harga = Number(inputHarga.value);
+  const stok = Number(inputStok.value);
 
   const gambar = gambarBaru || inputGambarLama.value;
 
   if (!nama) {
-    alert("Nama menu wajib diisi!");
+    alert("Nama produk wajib diisi!");
     return;
   }
 
-  if (!Number.isSafeInteger(harga) || harga <= 0) {
-    alert("Harga menu tidak valid!");
+  if (
+    !Number.isSafeInteger(hargaModal) ||
+    hargaModal < 0
+  ) {
+    alert("Harga modal tidak valid!");
     return;
+  }
+
+  if (
+    !Number.isSafeInteger(harga) ||
+    harga <= 0
+  ) {
+    alert("Harga jual tidak valid!");
+    return;
+  }
+
+  if (
+    !Number.isSafeInteger(stok) ||
+    stok < 0
+  ) {
+    alert("Stok tidak valid!");
+    return;
+  }
+
+  if (harga < hargaModal) {
+
+    const lanjut = confirm(
+      "Harga jual lebih rendah daripada harga modal. Tetap simpan?"
+    );
+
+    if (!lanjut) return;
+
   }
 
   if (!gambar) {
-    alert("Silakan pilih gambar menu!");
+    alert("Silakan pilih gambar produk!");
     return;
   }
 
@@ -223,30 +280,34 @@ formMenu.addEventListener("submit", async (event) => {
 
   try {
 
+    const dataProduk = {
+
+      nama: nama,
+      hargaModal: hargaModal,
+      harga: harga,
+      stok: stok,
+      gambar: gambar,
+      diperbarui: Date.now()
+
+    };
+
     if (id) {
 
-      // UPDATE MENU
-      await updateDoc(doc(db, "menu_kaka", id), {
-        nama: nama,
-        harga: harga,
-        gambar: gambar,
-        diperbarui: Date.now()
-      });
+      await updateDoc(doc(db, "menu_kaka", id), dataProduk);
 
-      alert("Menu berhasil diperbarui!");
+      alert("Produk berhasil diperbarui!");
 
     } else {
 
-      // TAMBAH MENU
       await addDoc(menuRef, {
-        nama: nama,
-        harga: harga,
-        gambar: gambar,
-        waktuDibuat: Date.now(),
-        diperbarui: Date.now()
+
+        ...dataProduk,
+        waktuDibuat: Date.now()
+
       });
 
-      alert("Menu berhasil ditambahkan!");
+      alert("Produk berhasil ditambahkan!");
+
     }
 
     resetForm();
@@ -254,18 +315,21 @@ formMenu.addEventListener("submit", async (event) => {
   } catch (error) {
 
     console.error("Kesalahan:", error);
-    alert("Gagal menyimpan menu: " + error.message);
+
+    alert("Gagal menyimpan produk: " + error.message);
 
   } finally {
+
     btnSimpan.disabled = false;
+
   }
 
 });
 
 
-/* =====================================
-   11. TAMPILKAN DATA MENU
-===================================== */
+// ==========================================
+// 11. PANTAU DATA PRODUK
+// ==========================================
 
 onSnapshot(menuRef, (snapshot) => {
 
@@ -285,23 +349,24 @@ onSnapshot(menuRef, (snapshot) => {
   console.error(error);
 
   daftarMenu.innerHTML =
-    "<p>Gagal memuat data menu.</p>";
+    "<p>Gagal memuat data produk.</p>";
 
 });
 
 
-/* =====================================
-   12. RENDER MENU
-===================================== */
+// ==========================================
+// 12. RENDER DATA PRODUK
+// ==========================================
 
 function renderMenu() {
 
   if (daftarMenuData.length === 0) {
 
     daftarMenu.innerHTML =
-      '<p class="keranjang-kosong">Belum ada menu.</p>';
+      '<p class="keranjang-kosong">Belum ada produk.</p>';
 
     return;
+
   }
 
   daftarMenu.innerHTML = daftarMenuData.map(menu => {
@@ -311,6 +376,7 @@ function renderMenu() {
       : "";
 
     return `
+
       <div class="data-card">
 
         <div>
@@ -318,7 +384,9 @@ function renderMenu() {
 
           <h3>${escapeHTML(menu.nama)}</h3>
 
-          <p>${formatRupiah(menu.harga)}</p>
+          <p>Harga modal: ${formatRupiah(menu.hargaModal)}</p>
+          <p>Harga jual: ${formatRupiah(menu.harga)}</p>
+          <p>Stok: ${Number(menu.stok ?? 0)}</p>
         </div>
 
         <div>
@@ -340,6 +408,7 @@ function renderMenu() {
         </div>
 
       </div>
+
     `;
 
   }).join("");
@@ -347,9 +416,9 @@ function renderMenu() {
 }
 
 
-/* =====================================
-   13. TOMBOL EDIT DAN HAPUS
-===================================== */
+// ==========================================
+// 13. TOMBOL EDIT DAN HAPUS
+// ==========================================
 
 daftarMenu.addEventListener("click", async (event) => {
 
@@ -367,22 +436,29 @@ daftarMenu.addEventListener("click", async (event) => {
   if (aksi === "edit") {
 
     inputId.value = menu.id;
-    inputNama.value = menu.nama;
-    inputHarga.value = menu.harga;
+    inputNama.value = menu.nama || "";
+
+    inputHargaModal.value = menu.hargaModal ?? "";
+    inputHarga.value = menu.harga ?? "";
+    inputStok.value = menu.stok ?? "";
 
     inputGambarLama.value = menu.gambar || "";
-    gambarBaru = "";
 
+    gambarBaru = "";
     inputGambar.value = "";
 
     if (menu.gambar) {
+
       previewGambar.src = menu.gambar;
       previewContainer.classList.remove("hidden");
+
     } else {
+
       previewContainer.classList.add("hidden");
+
     }
 
-    btnSimpan.textContent = "Update Menu";
+    btnSimpan.textContent = "Update Produk";
 
     window.scrollTo({
       top: 0,
@@ -394,7 +470,7 @@ daftarMenu.addEventListener("click", async (event) => {
   if (aksi === "hapus") {
 
     const yakin = confirm(
-      `Yakin ingin menghapus menu "${menu.nama}"?`
+      `Yakin ingin menghapus produk "${menu.nama}"?`
     );
 
     if (!yakin) return;
@@ -403,7 +479,7 @@ daftarMenu.addEventListener("click", async (event) => {
 
       await deleteDoc(doc(db, "menu_kaka", id));
 
-      alert("Menu berhasil dihapus!");
+      alert("Produk berhasil dihapus!");
 
       if (inputId.value === id) {
         resetForm();
@@ -412,7 +488,8 @@ daftarMenu.addEventListener("click", async (event) => {
     } catch (error) {
 
       console.error(error);
-      alert("Gagal menghapus menu: " + error.message);
+
+      alert("Gagal menghapus produk: " + error.message);
 
     }
 
@@ -421,9 +498,9 @@ daftarMenu.addEventListener("click", async (event) => {
 });
 
 
-/* =====================================
-   14. RESET FORM
-===================================== */
+// ==========================================
+// 14. RESET FORM
+// ==========================================
 
 function resetForm() {
 
@@ -437,7 +514,8 @@ function resetForm() {
   previewGambar.src = "";
   previewContainer.classList.add("hidden");
 
-  btnSimpan.textContent = "Simpan Menu";
+  btnSimpan.textContent = "Simpan Produk";
+
 }
 
 btnBersihkan.addEventListener("click", resetForm);
