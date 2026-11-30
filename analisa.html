@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -6,14 +7,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Analisa Penjualan - Kasir Cemerlang</title>
   <link rel="stylesheet" href="style.css">
-  
+
   <style>
+
+    /* =====================================
+       1. CONTAINER DAN HEADER
+    ===================================== */
+
     .analisa-container {
       max-width: 1000px;
       margin: 25px auto;
       padding: 20px;
     }
-    
+
     .analisa-header {
       display: flex;
       justify-content: space-between;
@@ -22,11 +28,7 @@
       flex-wrap: wrap;
       margin-bottom: 22px;
     }
-    
-    .analisa-header h1 {
-      font-size: 24px;
-    }
-    
+
     .btn-kembali {
       display: inline-block;
       padding: 10px 16px;
@@ -36,17 +38,22 @@
       text-decoration: none;
       font-weight: bold;
     }
-    
+
+
+    /* =====================================
+       2. FILTER PERIODE
+    ===================================== */
+
     .filter-laporan {
       margin-bottom: 18px;
     }
-    
+
     .filter-laporan label {
       display: block;
       margin-bottom: 8px;
       font-weight: bold;
     }
-    
+
     .filter-laporan select {
       width: 100%;
       max-width: 300px;
@@ -55,46 +62,56 @@
       border-radius: 8px;
       background: white;
     }
-    
+
+
+    /* =====================================
+       3. DASHBOARD PENJUALAN
+    ===================================== */
+
     .dashboard-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 14px;
       margin-bottom: 25px;
     }
-    
+
     .dashboard-card {
       background: white;
       padding: 18px;
       border-radius: 12px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
-    
+
     .dashboard-card span {
       display: block;
       color: #64748b;
       font-size: 13px;
       margin-bottom: 10px;
     }
-    
+
     .dashboard-card strong {
       color: #f97316;
       font-size: 20px;
       overflow-wrap: anywhere;
     }
-    
+
+
+    /* =====================================
+       4. KOTAK ANALISA
+    ===================================== */
+
     .analisa-box {
       background: white;
       padding: 18px;
       border-radius: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 20px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
-    
+
     .analisa-box h3 {
       margin-bottom: 14px;
     }
-    
+
     .produk-laporan {
       display: flex;
       justify-content: space-between;
@@ -102,89 +119,281 @@
       padding: 12px 0;
       border-bottom: 1px solid #eee;
     }
-    
+
     .produk-laporan:last-child {
       border-bottom: none;
     }
-    
+
     .produk-laporan strong {
       color: #f97316;
       text-align: right;
     }
-    
+
     .keranjang-kosong {
       color: #64748b;
       padding: 10px 0;
     }
+
+
+    /* =====================================
+       5. TABEL RIWAYAT TRANSAKSI
+    ===================================== */
+
+    .tabel-wrapper {
+      width: 100%;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .tabel-riwayat {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+
+    .tabel-riwayat th,
+    .tabel-riwayat td {
+      padding: 9px 7px;
+      border-bottom: 1px solid #eee;
+      white-space: nowrap;
+    }
+
+    .tabel-riwayat th {
+      background: #fff7ed;
+      color: #9a3412;
+    }
+
+
+    /* =====================================
+       6. STATUS TRANSAKSI
+    ===================================== */
+
+    .status-riwayat {
+      display: inline-block;
+      padding: 5px 9px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: bold;
+    }
+
+    .status-terbayar {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .status-pending {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-lain {
+      background: #e2e8f0;
+      color: #334155;
+    }
+
+
+    /* =====================================
+       7. RESPONSIVE HP
+    ===================================== */
+
+    @media (max-width: 600px) {
+
+      .analisa-container {
+        padding: 12px;
+        margin: 10px auto;
+      }
+
+      .analisa-header h1 {
+        font-size: 20px;
+      }
+
+      .dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
+      }
+
+      .dashboard-card {
+        padding: 12px;
+      }
+
+      .dashboard-card span {
+        font-size: 12px;
+      }
+
+      .dashboard-card strong {
+        font-size: 16px;
+      }
+
+      .analisa-box {
+        padding: 12px;
+      }
+
+      .analisa-box h3 {
+        font-size: 16px;
+      }
+
+      .tabel-riwayat {
+        font-size: 11px;
+        min-width: 460px;
+      }
+
+      .tabel-riwayat th,
+      .tabel-riwayat td {
+        padding: 8px 6px;
+      }
+
+      .status-riwayat {
+        font-size: 10px;
+        padding: 4px 7px;
+      }
+
+    }
+
   </style>
 </head>
 
 <body>
-  
+
   <div class="container analisa-container">
-    
+
+    <!-- =====================================
+         8. HEADER
+    ====================================== -->
+
     <header class="analisa-header">
+
       <div>
-        <h1>📊 Analisa Dashboard</h1>
+        <h1>📊 Analisa Penjualan</h1>
         <p>Dashboard laporan Kasir Cemerlang</p>
       </div>
-      
-      <a href="index.html" class="btn-kembali">← Kembali ke Kasir</a>
+
+      <a href="index.html" class="btn-kembali">
+        ← Kembali ke Kasir
+      </a>
+
     </header>
-    
+
+
+    <!-- =====================================
+         9. FILTER DAN DASHBOARD
+    ====================================== -->
+
     <section class="panel laporan-panel">
-      
+
       <div class="filter-laporan">
-        <label for="filter-periode">Periode laporan</label>
+
+        <label for="filter-periode">
+          Periode laporan
+        </label>
+
         <select id="filter-periode">
           <option value="hari">Hari ini</option>
           <option value="minggu">7 hari terakhir</option>
           <option value="bulan">30 hari terakhir</option>
           <option value="semua">Semua tanggal</option>
         </select>
+
       </div>
-      
+
+
+      <!-- DASHBOARD -->
+
       <div class="dashboard-grid">
-        
+
         <div class="dashboard-card">
           <span>Transaksi berhasil</span>
           <strong id="laporan-transaksi">0</strong>
         </div>
-        
+
         <div class="dashboard-card">
           <span>Total penjualan</span>
           <strong id="laporan-penjualan">Rp0</strong>
         </div>
-        
+
         <div class="dashboard-card">
           <span>Total modal barang</span>
           <strong id="laporan-modal">Rp0</strong>
         </div>
-        
+
         <div class="dashboard-card">
           <span>Keuntungan</span>
           <strong id="laporan-keuntungan">Rp0</strong>
         </div>
-        
+
         <div class="dashboard-card">
           <span>Margin keuntungan</span>
           <strong id="laporan-margin">0%</strong>
         </div>
-        
-      </div>
-      
-      <div class="analisa-box">
-        <h3>📦 Rincian Produk Terjual</h3>
-        <div id="laporan-produk">
-          <p class="keranjang-kosong">Memuat laporan...</p>
-        </div>
-      </div>
-      
-    </section>
-    
-  </div>
-  
-  <script type="module" src="analisa.js"></script>
-</body>
 
+      </div>
+
+
+      <!-- =====================================
+           10. RINCIAN PRODUK TERJUAL
+      ====================================== -->
+
+      <div class="analisa-box">
+
+        <h3>📦 Rincian Produk Terjual</h3>
+
+        <div id="laporan-produk">
+          <p class="keranjang-kosong">
+            Memuat laporan...
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- =====================================
+           11. RIWAYAT TRANSAKSI MASUK
+      ====================================== -->
+
+      <div class="analisa-box">
+
+        <h3>📥 Riwayat Transaksi Masuk</h3>
+
+        <div class="tabel-wrapper">
+
+          <table class="tabel-riwayat">
+
+            <thead>
+              <tr>
+                <th>ID Trx</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Waktu</th>
+              </tr>
+            </thead>
+
+            <tbody id="riwayat-transaksi">
+
+              <tr>
+                <td colspan="4" class="keranjang-kosong">
+                  Memuat riwayat transaksi...
+                </td>
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- =====================================
+       12. JAVASCRIPT
+  ====================================== -->
+
+  <script type="module" src="analisa.js"></script>
+
+</body>
 </html>
