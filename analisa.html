@@ -251,6 +251,64 @@
 
     }
 
+/* FORM MODAL USAHA */
+
+#form-biaya-usaha {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  margin-top: 15px;
+}
+
+#form-biaya-usaha label {
+  font-weight: bold;
+  font-size: 13px;
+}
+
+#form-biaya-usaha input,
+#form-biaya-usaha select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: white;
+  box-sizing: border-box;
+}
+
+#form-biaya-usaha button {
+  margin-top: 5px;
+}
+
+.aksi-biaya {
+  display: flex;
+  gap: 6px;
+}
+
+.aksi-biaya button {
+  border: none;
+  padding: 7px 9px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.btn-edit-biaya {
+  background: #ffedd5;
+  color: #c2410c;
+}
+
+.btn-hapus-biaya {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+@media (max-width: 600px) {
+  #form-biaya-usaha input,
+  #form-biaya-usaha select {
+    font-size: 14px;
+  }
+}
+
   </style>
 </head>
 
@@ -288,11 +346,152 @@
           Periode laporan
         </label>
 
-        <select id="filter-periode">
-          <option value="hari">Hari ini</option>
-          <option value="minggu">7 hari terakhir</option>
-          <option value="bulan">30 hari terakhir</option>
-          <option value="semua">Semua tanggal</option>
+     <select id="filter-periode">
+  <option value="hari">Hari ini</option>
+  <option value="minggu">7 hari terakhir</option>
+  <option value="bulan">30 hari terakhir</option>
+  <option value="semua">Semua tanggal</option>
+</select>
+          
+          
+<!-- =====================================
+     ANALISIS USAHA DAN SWOT
+===================================== -->
+
+<div class="analisa-box">
+  <h3>🏪 Analisis Usaha</h3>
+
+  <p><strong>Nama usaha:</strong> Toko Alat Tulis & Perlengkapan Belajar</p>
+
+  <p><strong>Alasan memilih usaha:</strong></p>
+  <p>
+    Alat tulis merupakan kebutuhan siswa dan pelajar.
+    Produk dapat dijual setiap hari dengan berbagai pilihan harga.
+  </p>
+
+  <h3>📊 Analisis SWOT</h3>
+
+  <p><strong>Strengths (Kekuatan)</strong></p>
+  <p>Produk dibutuhkan pelajar, pilihan barang beragam, dan mudah dijual.</p>
+
+  <p><strong>Weaknesses (Kelemahan)</strong></p>
+  <p>Persaingan harga dan kebutuhan modal untuk menyediakan stok barang.</p>
+
+  <p><strong>Opportunities (Peluang)</strong></p>
+  <p>Pasar siswa dan sekolah, serta peluang penjualan paket perlengkapan belajar.</p>
+
+  <p><strong>Threats (Ancaman)</strong></p>
+  <p>Persaingan toko lain dan perubahan harga dari pemasok.</p>
+
+  <h3>🎁 Strategi Penjualan dan Promosi</h3>
+  <p>
+    Memberikan pelayanan yang baik, menyediakan produk yang dibutuhkan siswa,
+    serta memberikan diskon 10% untuk pembelian minimal 10 barang.
+  </p>
+</div>
+
+
+<!-- =====================================
+     MODAL BAHAN DAN PERLENGKAPAN
+===================================== -->
+
+<div class="analisa-box">
+
+  <h3>💰 Modal Bahan dan Perlengkapan</h3>
+
+  <p>
+    Masukkan biaya bahan baku atau perlengkapan usaha.
+    Data akan disimpan ke Firebase.
+  </p>
+
+  <form id="form-biaya-usaha">
+
+    <label for="biaya-kategori">Kategori</label>
+    <select id="biaya-kategori" required>
+      <option value="Bahan baku">Bahan baku</option>
+      <option value="Perlengkapan">Perlengkapan</option>
+    </select>
+
+    <label for="biaya-nama">Nama bahan/perlengkapan</label>
+    <input
+      type="text"
+      id="biaya-nama"
+      placeholder="Contoh: Pulpen"
+      required
+    >
+
+    <label for="biaya-jumlah">Jumlah produk yang dihasilkan</label>
+    <input
+      type="number"
+      id="biaya-jumlah"
+      min="0"
+      placeholder="Contoh: 10"
+      required
+    >
+
+    <label for="biaya-total">Total biaya (Rp)</label>
+    <input
+      type="number"
+      id="biaya-total"
+      min="0"
+      placeholder="Contoh: 50000"
+      required
+    >
+
+    <button type="submit" class="btn-main" id="btn-simpan-biaya">
+      + Simpan Biaya
+    </button>
+
+    <button type="button" id="btn-batal-edit-biaya" class="btn-reset" hidden>
+      Batal Edit
+    </button>
+
+  </form>
+
+  <div class="dashboard-grid" style="margin-top:20px;">
+
+    <div class="dashboard-card">
+      <span>Total modal bahan baku</span>
+      <strong id="total-modal-bahan">Rp0</strong>
+    </div>
+
+    <div class="dashboard-card">
+      <span>Total modal perlengkapan</span>
+      <strong id="total-modal-perlengkapan">Rp0</strong>
+    </div>
+
+    <div class="dashboard-card">
+      <span>Total biaya usaha</span>
+      <strong id="total-biaya-usaha">Rp0</strong>
+    </div>
+
+  </div>
+
+  <h3>📋 Rincian Modal</h3>
+
+  <div class="tabel-wrapper">
+    <table class="tabel-riwayat">
+      <thead>
+        <tr>
+          <th>Kategori</th>
+          <th>Nama</th>
+          <th>Jumlah hasil</th>
+          <th>Biaya</th>
+          <th>Aksi</th>
+        </tr>
+      </thead>
+
+      <tbody id="daftar-biaya-usaha">
+        <tr>
+          <td colspan="5">Memuat data biaya...</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>
+
+
         </select>
 
       </div>

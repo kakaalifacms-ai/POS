@@ -9,7 +9,11 @@ import { initializeApp } from
 import {
   getFirestore,
   collection,
-  onSnapshot
+  onSnapshot,
+  addDoc,
+  doc,
+  updateDoc,
+  deleteDoc
 } from
 "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
 
@@ -36,8 +40,12 @@ const db = getFirestore(app);
 // ==========================================
 
 const transaksiRef = collection(db, "transaksi");
+const biayaUsahaRef = collection(db, "biaya_usaha_kaka");
 
 let semuaTransaksiKaka = [];
+let semuaBiayaUsaha = [];
+
+let biayaSedangDiedit = null;
 
 
 // ==========================================
@@ -50,7 +58,7 @@ function formatRupiah(angka) {
 
 
 // ==========================================
-// 5. FORMAT WAKTU
+// 5. FORMAT TIMESTAMP
 // ==========================================
 
 function ambilTimestamp(nilai) {
@@ -97,6 +105,7 @@ function formatWaktu(nilai) {
 function escapeHTML(teks) {
 
   return String(teks ?? "").replace(/[&<>"']/g, (karakter) => {
+
     const pengganti = {
       "&": "&amp;",
       "<": "&lt;",
@@ -106,13 +115,14 @@ function escapeHTML(teks) {
     };
 
     return pengganti[karakter];
+
   });
 
 }
 
 
 // ==========================================
-// 7. AMBIL DATA TRANSAKSI FIREBASE
+// 7. AMBIL TRANSAKSI DARI FIREBASE
 // ==========================================
 
 onSnapshot(transaksiRef, (snapshot) => {
@@ -123,7 +133,6 @@ onSnapshot(transaksiRef, (snapshot) => {
 
     const data = dokumen.data();
 
-    // Hanya transaksi milik Kaka
     if (data.pemilikKasir === "kaka") {
 
       semuaTransaksiKaka.push({
@@ -135,7 +144,8 @@ onSnapshot(transaksiRef, (snapshot) => {
 
   });
 
-  // Urutkan transaksi terbaru di atas
+
+  // Urutkan transaksi terbaru
   semuaTransaksiKaka.sort((a, b) => {
 
     const waktuA = ambilTimestamp(
@@ -150,6 +160,7 @@ onSnapshot(transaksiRef, (snapshot) => {
 
   });
 
+
   renderLaporan();
   renderRiwayatTransaksi();
 
@@ -157,8 +168,8 @@ onSnapshot(transaksiRef, (snapshot) => {
 
   console.error("Gagal mengambil transaksi:", error);
 
-  document.getElementById("laporan-produk").innerHTML =
-    '<p class="keranjang-kosong">Gagal memuat laporan.</p>';
+  document.getElementById("laporan-produk").textContent =
+    "Gagal memuat laporan.";
 
   document.getElementById("riwayat-transaksi").innerHTML =
     '<tr><td colspan="4">Gagal memuat riwayat transaksi.</td></tr>';
@@ -167,16 +178,18 @@ onSnapshot(transaksiRef, (snapshot) => {
 
 
 // ==========================================
-// 8. FILTER PERIODE LAPORAN
+// 8. FILTER PERIODE
 // ==========================================
 
 document.getElementById("filter-periode").addEventListener("change", () => {
+
   renderLaporan();
+
 });
 
 
 // ==========================================
-// 9. FILTER TRANSAKSI BERHASIL
+// 9. AMBIL TRANSAKSI BERHASIL
 // ==========================================
 
 function ambilTransaksiBerhasil() {
@@ -195,16 +208,16 @@ function ambilTransaksiBerhasil() {
 
 
 // ==========================================
-// 10. TAMPILKAN DASHBOARD PENJUALAN
+// 10. FILTER DATA LAPORAN
 // ==========================================
 
-function renderLaporan() {
+function filterTransaksiLaporan() {
 
   const filter = document.getElementById("filter-periode").value;
 
   const sekarang = new Date();
 
-  const transaksiTerpilih = ambilTransaksiBerhasil().filter((trx) => {
+  return ambilTransaksiBerhasil().filter((trx) => {
 
     const waktu = ambilTimestamp(
       trx.waktuSaldoMasuk || trx.waktuBuat
@@ -223,6 +236,7 @@ function renderLaporan() {
     if (filter === "minggu") {
 
       const batas = new Date(sekarang);
+
       batas.setDate(sekarang.getDate() - 7);
       batas.setHours(0, 0, 0, 0);
 
@@ -233,6 +247,7 @@ function renderLaporan() {
     if (filter === "bulan") {
 
       const batas = new Date(sekarang);
+
       batas.setDate(sekarang.getDate() - 30);
       batas.setHours(0, 0, 0, 0);
 
@@ -244,16 +259,23 @@ function renderLaporan() {
 
   });
 
+}
 
-  // ========================================
-  // 11. HITUNG PENJUALAN, MODAL, KEUNTUNGAN
-  // ========================================
+
+// ==========================================
+// 11. DASHBOARD PENJUALAN
+// ==========================================
+
+function renderLaporan() {
+
+  const transaksiTerpilih = filterTransaksiLaporan();
 
   let totalPenjualan = 0;
   let totalModal = 0;
   let totalKeuntungan = 0;
 
   const daftarProduk = {};
+
 
   transaksiTerpilih.forEach((trx) => {
 
@@ -269,12 +291,13 @@ function renderLaporan() {
 
 
     // ======================================
-    // 12. HITUNG PRODUK TERJUAL
+    // 12. HITUNG KEUNTUNGAN PRODUK
     // ======================================
 
     (trx.items || []).forEach((item) => {
 
       const nama = item.nama || "Produk tanpa nama";
+
       const jumlah = Number(item.jumlah || 0);
       const harga = Number(item.harga || 0);
       const hargaModal = Number(item.hargaModal || 0);
@@ -284,32 +307,38 @@ function renderLaporan() {
         daftarProduk[nama] = {
           jumlah: 0,
           penjualan: 0,
-          modal: 0
+          modal: 0,
+          keuntungan: 0
         };
 
       }
 
       daftarProduk[nama].jumlah += jumlah;
+
       daftarProduk[nama].penjualan += harga * jumlah;
+
       daftarProduk[nama].modal += hargaModal * jumlah;
+
+      daftarProduk[nama].keuntungan +=
+        (harga - hargaModal) * jumlah;
 
     });
 
   });
 
 
-  // ========================================
-  // 13. HITUNG MARGIN
-  // ========================================
+  // ======================================
+  // 13. HITUNG MARGIN KEUNTUNGAN
+  // ======================================
 
   const margin = totalPenjualan > 0
     ? (totalKeuntungan / totalPenjualan) * 100
     : 0;
 
 
-  // ========================================
-  // 14. TAMPILKAN ANGKA DASHBOARD
-  // ========================================
+  // ======================================
+  // 14. TAMPILKAN DASHBOARD
+  // ======================================
 
   document.getElementById("laporan-transaksi").textContent =
     transaksiTerpilih.length;
@@ -327,9 +356,9 @@ function renderLaporan() {
     margin.toFixed(1) + "%";
 
 
-  // ========================================
-  // 15. TAMPILKAN RINCIAN PRODUK
-  // ========================================
+  // ======================================
+  // 15. RINCIAN PRODUK TERJUAL
+  // ======================================
 
   const wadahProduk = document.getElementById("laporan-produk");
 
@@ -340,32 +369,45 @@ function renderLaporan() {
     wadahProduk.innerHTML =
       '<p class="keranjang-kosong">Belum ada produk terjual pada periode ini.</p>';
 
-  } else {
-
-    produkArray.sort((a, b) => b[1].jumlah - a[1].jumlah);
-
-    wadahProduk.innerHTML = produkArray.map(([nama, data]) => {
-
-      return `
-        <div class="produk-laporan">
-          <div>
-            <strong>${escapeHTML(nama)}</strong>
-            <div>${data.jumlah} barang terjual</div>
-          </div>
-
-          <strong>${formatRupiah(data.penjualan)}</strong>
-        </div>
-      `;
-
-    }).join("");
+    return;
 
   }
+
+
+  produkArray.sort((a, b) => b[1].jumlah - a[1].jumlah);
+
+
+  wadahProduk.innerHTML = produkArray.map(([nama, data]) => {
+
+    return `
+      <div class="produk-laporan">
+
+        <div>
+          <strong>${escapeHTML(nama)}</strong>
+
+          <div>${data.jumlah} barang terjual</div>
+
+          <small>Modal: ${formatRupiah(data.modal)}</small>
+        </div>
+
+        <div>
+          <strong>${formatRupiah(data.penjualan)}</strong>
+
+          <div style="color:#16a34a;">
+            Untung: ${formatRupiah(data.keuntungan)}
+          </div>
+        </div>
+
+      </div>
+    `;
+
+  }).join("");
 
 }
 
 
 // ==========================================
-// 16. TAMPILKAN RIWAYAT TRANSAKSI MASUK
+// 16. RIWAYAT TRANSAKSI MASUK
 // ==========================================
 
 function renderRiwayatTransaksi() {
@@ -376,13 +418,12 @@ function renderRiwayatTransaksi() {
 
     wadah.innerHTML = `
       <tr>
-        <td colspan="4" class="keranjang-kosong">
-          Belum ada riwayat transaksi.
-        </td>
+        <td colspan="4">Belum ada riwayat transaksi.</td>
       </tr>
     `;
 
     return;
+
   }
 
 
@@ -397,7 +438,9 @@ function renderRiwayatTransaksi() {
     );
 
     let statusTeks = trx.status || "Tidak diketahui";
+
     let statusClass = "status-lain";
+
 
     if (statusTeks === "terbayar") {
 
@@ -411,19 +454,359 @@ function renderRiwayatTransaksi() {
 
     }
 
+
     return `
       <tr>
+
         <td>${id}</td>
+
         <td>${total}</td>
+
         <td>
           <span class="status-riwayat ${statusClass}">
             ${escapeHTML(statusTeks)}
           </span>
         </td>
+
         <td>${waktu}</td>
+
       </tr>
     `;
 
   }).join("");
 
 }
+
+
+// ==========================================
+// 17. REFERENSI FORM BIAYA USAHA
+// ==========================================
+
+const formBiaya = document.getElementById("form-biaya-usaha");
+
+const inputKategori = document.getElementById("biaya-kategori");
+const inputNama = document.getElementById("biaya-nama");
+const inputJumlah = document.getElementById("biaya-jumlah");
+const inputTotal = document.getElementById("biaya-total");
+
+const btnSimpanBiaya = document.getElementById("btn-simpan-biaya");
+const btnBatalEdit = document.getElementById("btn-batal-edit-biaya");
+
+const daftarBiaya = document.getElementById("daftar-biaya-usaha");
+
+
+// ==========================================
+// 18. AMBIL DATA BIAYA USAHA
+// ==========================================
+
+onSnapshot(biayaUsahaRef, (snapshot) => {
+
+  semuaBiayaUsaha = [];
+
+  snapshot.forEach((dokumen) => {
+
+    semuaBiayaUsaha.push({
+      id: dokumen.id,
+      ...dokumen.data()
+    });
+
+  });
+
+  renderBiayaUsaha();
+
+}, (error) => {
+
+  console.error("Gagal mengambil biaya usaha:", error);
+
+  daftarBiaya.innerHTML =
+    '<tr><td colspan="5">Gagal memuat data biaya.</td></tr>';
+
+});
+
+
+// ==========================================
+// 19. TAMPILKAN BIAYA USAHA
+// ==========================================
+
+function renderBiayaUsaha() {
+
+  let totalBahan = 0;
+  let totalPerlengkapan = 0;
+
+
+  semuaBiayaUsaha.forEach((data) => {
+
+    const biaya = Number(data.biaya || 0);
+
+    if (data.kategori === "Bahan baku") {
+      totalBahan += biaya;
+    }
+
+    if (data.kategori === "Perlengkapan") {
+      totalPerlengkapan += biaya;
+    }
+
+  });
+
+
+  document.getElementById("total-modal-bahan").textContent =
+    formatRupiah(totalBahan);
+
+  document.getElementById("total-modal-perlengkapan").textContent =
+    formatRupiah(totalPerlengkapan);
+
+  document.getElementById("total-biaya-usaha").textContent =
+    formatRupiah(totalBahan + totalPerlengkapan);
+
+
+  if (semuaBiayaUsaha.length === 0) {
+
+    daftarBiaya.innerHTML = `
+      <tr>
+        <td colspan="5">Belum ada data biaya usaha.</td>
+      </tr>
+    `;
+
+    return;
+
+  }
+
+
+  daftarBiaya.innerHTML = semuaBiayaUsaha.map((data) => {
+
+    return `
+      <tr>
+
+        <td>${escapeHTML(data.kategori)}</td>
+
+        <td>${escapeHTML(data.nama)}</td>
+
+        <td>
+          ${Number(data.jumlahHasil || 0).toLocaleString("id-ID")}
+        </td>
+
+        <td>${formatRupiah(data.biaya)}</td>
+
+        <td>
+
+          <div class="aksi-biaya">
+
+            <button
+              type="button"
+              class="btn-edit-biaya"
+              data-edit-biaya="${escapeHTML(data.id)}">
+              Edit
+            </button>
+
+            <button
+              type="button"
+              class="btn-hapus-biaya"
+              data-hapus-biaya="${escapeHTML(data.id)}">
+              Hapus
+            </button>
+
+          </div>
+
+        </td>
+
+      </tr>
+    `;
+
+  }).join("");
+
+}
+
+
+// ==========================================
+// 20. SIMPAN DAN EDIT BIAYA
+// ==========================================
+
+formBiaya.addEventListener("submit", async (event) => {
+
+  event.preventDefault();
+
+  const kategori = inputKategori.value;
+  const nama = inputNama.value.trim();
+  const jumlahHasil = Number(inputJumlah.value);
+  const biaya = Number(inputTotal.value);
+
+
+  if (
+    !nama ||
+    !Number.isFinite(jumlahHasil) ||
+    !Number.isFinite(biaya) ||
+    jumlahHasil < 0 ||
+    biaya < 0
+  ) {
+
+    alert("Periksa kembali data biaya usaha.");
+
+    return;
+
+  }
+
+
+  btnSimpanBiaya.disabled = true;
+
+
+  try {
+
+    const dataBiaya = {
+      kategori,
+      nama,
+      jumlahHasil,
+      biaya,
+      waktu: Date.now()
+    };
+
+
+    if (biayaSedangDiedit) {
+
+      await updateDoc(
+        doc(db, "biaya_usaha_kaka", biayaSedangDiedit),
+        dataBiaya
+      );
+
+      alert("Data biaya berhasil diperbarui!");
+
+    } else {
+
+      await addDoc(biayaUsahaRef, dataBiaya);
+
+      alert("Biaya usaha berhasil disimpan!");
+
+    }
+
+
+    formBiaya.reset();
+
+    biayaSedangDiedit = null;
+
+    btnSimpanBiaya.textContent = "+ Simpan Biaya";
+
+    btnBatalEdit.hidden = true;
+
+
+  } catch (error) {
+
+    console.error("Gagal menyimpan biaya:", error);
+
+    alert("Gagal menyimpan data. Periksa koneksi dan aturan Firebase.");
+
+  } finally {
+
+    btnSimpanBiaya.disabled = false;
+
+  }
+
+});
+
+
+// ==========================================
+// 21. EDIT DAN HAPUS BIAYA
+// ==========================================
+
+daftarBiaya.addEventListener("click", async (event) => {
+
+  const tombolEdit = event.target.closest("[data-edit-biaya]");
+
+  const tombolHapus = event.target.closest("[data-hapus-biaya]");
+
+
+  // ========================================
+  // EDIT DATA
+  // ========================================
+
+  if (tombolEdit) {
+
+    const id = tombolEdit.dataset.editBiaya;
+
+    const data = semuaBiayaUsaha.find((item) => item.id === id);
+
+    if (!data) return;
+
+
+    biayaSedangDiedit = id;
+
+    inputKategori.value = data.kategori;
+    inputNama.value = data.nama;
+    inputJumlah.value = data.jumlahHasil;
+    inputTotal.value = data.biaya;
+
+    btnSimpanBiaya.textContent = "Simpan Perubahan";
+
+    btnBatalEdit.hidden = false;
+
+
+    formBiaya.scrollIntoView({
+      behavior: "smooth",
+      block: "center"
+    });
+
+  }
+
+
+  // ========================================
+  // HAPUS DATA
+  // ========================================
+
+  if (tombolHapus) {
+
+    const id = tombolHapus.dataset.hapusBiaya;
+
+    const yakin = confirm("Yakin ingin menghapus biaya ini?");
+
+    if (!yakin) return;
+
+
+    try {
+
+      await deleteDoc(
+        doc(db, "biaya_usaha_kaka", id)
+      );
+
+
+      if (biayaSedangDiedit === id) {
+
+        formBiaya.reset();
+
+        biayaSedangDiedit = null;
+
+        btnSimpanBiaya.textContent = "+ Simpan Biaya";
+
+        btnBatalEdit.hidden = true;
+
+      }
+
+
+      alert("Data biaya berhasil dihapus!");
+
+
+    } catch (error) {
+
+      console.error("Gagal menghapus biaya:", error);
+
+      alert("Gagal menghapus data biaya.");
+
+    }
+
+  }
+
+});
+
+
+// ==========================================
+// 22. BATAL EDIT
+// ==========================================
+
+btnBatalEdit.addEventListener("click", () => {
+
+  formBiaya.reset();
+
+  biayaSedangDiedit = null;
+
+  btnSimpanBiaya.textContent = "+ Simpan Biaya";
+
+  btnBatalEdit.hidden = true;
+
+});
