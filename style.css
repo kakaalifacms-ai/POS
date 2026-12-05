@@ -338,9 +338,10 @@ button:disabled {
   width: 100%;
   height: 165px;
   object-fit: contain;
+  object-position: center;
   border-radius: 13px;
   margin-bottom: 11px;
-  background: #fffaf3;
+  background: #ffffff;
 }
 
 .menu-card h3 {
