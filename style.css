@@ -1,7 +1,21 @@
 
-/* =====================================
-   1. RESET DAN DASAR
-===================================== */
+/* =========================================
+   KASIR KAKAALIFACMS - SUPER PREMIUM
+========================================= */
+
+:root {
+  --orange: #f97316;
+  --orange-dark: #c4510c;
+  --cream: #fff8eb;
+  --cream-dark: #f5e7d0;
+  --brown: #382417;
+  --text: #34271e;
+  --muted: #897969;
+  --white: #ffffff;
+  --green: #159b61;
+  --red: #dc4444;
+  --shadow: 0 12px 35px rgba(57, 35, 17, 0.10);
+}
 
 * {
   margin: 0;
@@ -9,29 +23,76 @@
   box-sizing: border-box;
 }
 
-body {
-  font-family: Arial, sans-serif;
-  background: #f1f5f9;
-  color: #1e293b;
-  line-height: 1.5;
+html {
+  scroll-behavior: smooth;
 }
 
-.container {
-  width: 100%;
-  max-width: 1000px;
-  margin: auto;
-  padding: 20px;
+body {
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  line-height: 1.6;
+  min-height: 100vh;
+  background: #e9d8c2;
+  position: relative;
+}
+
+/* BACKGROUND GAMBAR BLUR */
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -15px;
+  z-index: -2;
+  background:
+    url("gambar2.jpg") center / cover no-repeat;
+  filter: blur(7px);
+  transform: scale(1.04);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: rgba(37, 23, 13, 0.50);
+  pointer-events: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
 }
 
 .hidden {
   display: none !important;
 }
 
+/* CONTAINER */
 
-/* =====================================
-   2. HEADER KASIR DAN CRUD
-   TEMA TETAP ORANYE
-===================================== */
+.container {
+  width: calc(100% - 30px);
+  max-width: 1050px;
+  margin: 28px auto;
+  padding: 24px;
+  background: rgba(255, 249, 237, 0.96);
+  border: 1px solid rgba(255,255,255,0.65);
+  border-radius: 27px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.23);
+  backdrop-filter: blur(14px);
+}
+
+/* HEADER */
 
 .header,
 .topbar {
@@ -39,77 +100,116 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 15px;
-  background: white;
-  padding: 22px;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  border-top: 5px solid #f97316;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  padding: 23px;
+  margin-bottom: 22px;
+  border-radius: 19px;
+  background: linear-gradient(135deg, #392519, #674126);
+  color: white;
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(255,255,255,0.12);
+}
+
+.header-label,
+.section-label {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  color: var(--orange);
+  margin-bottom: 5px;
 }
 
 .header h1,
 .topbar h1 {
-  font-size: 25px;
-  color: #ea580c;
+  font-size: 26px;
+  color: white;
+  letter-spacing: -0.5px;
 }
 
 .header p,
 .topbar p {
-  color: #64748b;
-  font-size: 14px;
+  color: #f2d9bf;
+  font-size: 13px;
+  margin-top: 4px;
 }
 
 .status-online {
-  color: #16a34a;
+  background: rgba(34,197,94,0.15);
+  color: #86efac;
+  border: 1px solid rgba(134,239,172,0.25);
+  border-radius: 30px;
+  padding: 8px 13px;
+  font-size: 12px;
   font-weight: bold;
   white-space: nowrap;
 }
 
+/* BANNER TOKO */
 
-/* =====================================
-   3. NAVIGASI KELOLA
-===================================== */
-
-.navigasi-kelola {
-  margin-bottom: 20px;
+.hero-banner {
+  position: relative;
+  min-height: 245px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  border-radius: 22px;
+  margin-bottom: 23px;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(34,19,10,0.88),
+      rgba(34,19,10,0.04) 85%
+    ),
+    url("gambar.jpg") center / cover no-repeat;
+  box-shadow: 0 12px 30px rgba(64,39,18,0.18);
 }
 
-.navigasi-kelola a {
-  display: inline-block;
-  padding: 12px 18px;
-  background: #f97316;
+.hero-overlay {
+  width: 100%;
+  padding: 25px;
   color: white;
-  text-decoration: none;
-  border-radius: 9px;
+}
+
+.hero-tag {
+  display: inline-block;
+  padding: 5px 10px;
+  margin-bottom: 9px;
+  background: rgba(255,255,255,0.17);
+  border: 1px solid rgba(255,255,255,0.25);
+  border-radius: 30px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
   font-weight: bold;
 }
 
-.navigasi-kelola a:hover {
-  background: #ea580c;
+.hero-overlay h2 {
+  font-size: clamp(20px, 4vw, 31px);
+  line-height: 1.25;
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.4);
 }
 
+.hero-overlay p {
+  color: #ffe9cf;
+  font-size: 13px;
+  margin-top: 7px;
+}
 
-/* =====================================
-   4. CARD SALDO KASIR
-   ORANYE DENGAN EFEK CAHAYA
-===================================== */
+/* SALDO */
 
 .saldo-box {
-  background: linear-gradient(
-    135deg,
-    #ea580c,
-    #f97316,
-    #fb923c
-  );
-
+  position: relative;
+  overflow: hidden;
   color: white;
-  padding: 24px;
-  border-radius: 20px;
-  margin-bottom: 25px;
-
+  padding: 25px;
+  border-radius: 21px;
+  margin-bottom: 20px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255,255,255,0.25), transparent 35%),
+    linear-gradient(130deg, #a83c0c, #f97316 55%, #ff9a45);
   box-shadow:
-    0 8px 25px rgba(249,115,22,0.30),
-    0 0 35px rgba(251,146,60,0.25);
+    0 12px 30px rgba(234,88,12,0.27),
+    inset 0 1px 0 rgba(255,255,255,0.3);
 }
 
 .saldo-header,
@@ -120,133 +220,213 @@ body {
   gap: 10px;
 }
 
+.saldo-header {
+  font-weight: bold;
+}
+
 .saldo-status {
   color: #ffedd5;
-  font-size: 13px;
+  font-size: 12px;
 }
 
 .saldo-box h2 {
-  font-size: 32px;
-  margin: 18px 0;
+  font-size: clamp(27px, 5vw, 38px);
+  margin: 17px 0;
   color: white;
+  overflow-wrap: anywhere;
 }
 
 .saldo-footer {
-  border-top: 1px solid rgba(255,255,255,0.35);
+  border-top: 1px solid rgba(255,255,255,0.3);
   padding-top: 14px;
+  font-size: 13px;
 }
 
+.saldo-footer strong {
+  color: white;
+  font-size: 16px;
+}
 
-/* =====================================
-   5. MENU MAKANAN DAN MINUMAN
-===================================== */
+/* NAVIGASI */
+
+.navigasi-kelola {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 11px;
+  margin-bottom: 27px;
+}
+
+.btn-kelola {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 17px;
+  background: white;
+  color: var(--orange-dark);
+  border: 1px solid #f4d6b5;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: bold;
+  box-shadow: 0 4px 12px rgba(80,45,16,0.06);
+  transition: 0.25s ease;
+}
+
+.btn-kelola:hover {
+  color: white;
+  background: var(--orange);
+  transform: translateY(-2px);
+  box-shadow: 0 7px 17px rgba(249,115,22,0.22);
+}
+
+/* JUDUL MENU */
+
+.judul-menu-wrapper,
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.judul-menu-wrapper {
+  margin: 10px 0 16px;
+}
 
 .judul-menu {
-  margin: 25px 0 15px;
-  font-size: 20px;
-  color: #ea580c;
+  font-size: 22px;
+  color: var(--brown);
 }
+
+.menu-caption,
+.cart-label {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* GRID MENU */
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(
-    auto-fit,
-    minmax(160px, 1fr)
-  );
-  gap: 15px;
-  margin-bottom: 25px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 27px;
+  align-items: stretch;
 }
 
 .menu-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 13px;
+  border-radius: 19px;
   background: white;
-  padding: 15px;
-  border-radius: 13px;
-  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+  border: 1px solid #eee1d0;
+  box-shadow: 0 7px 20px rgba(65,43,22,0.07);
   text-align: center;
   overflow: hidden;
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 13px 27px rgba(65,43,22,0.13);
+}
+
+.menu-card .menu-image {
+  display: block;
+  width: 100%;
+  height: 165px;
+  object-fit: contain;
+  border-radius: 13px;
+  margin-bottom: 11px;
+  background: #fffaf3;
 }
 
 .menu-card h3 {
+  min-height: 48px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: #34271e;
   font-size: 16px;
-  margin: 10px 0 5px;
+  line-height: 1.4;
+  margin: 5px 0;
+  overflow-wrap: anywhere;
 }
-
-/* HARGA RP WARNA ORANYE */
 
 .menu-card p {
-  color: #f97316;
-  font-size: 17px;
-  font-weight: bold;
-  margin-bottom: 12px;
+  min-height: 31px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--orange-dark);
+  font-size: 18px;
+  font-weight: 800;
+  margin: 5px 0 10px;
 }
 
-.menu-image {
-  width: 100%;
-  height: 140px;
-  object-fit: cover;
-  border-radius: 9px;
-  margin-bottom: 10px;
+.stok-menu {
+  display: block;
+  color: #887967;
+  font-size: 12px;
+  margin: 4px 0 12px;
 }
 
+/* TOMBOL TAMBAH */
 
-/* =====================================
-   6. TOMBOL TAMBAH
-   ABU-ABU SEPERTI FOTO
-===================================== */
-
-.menu-card button {
+.menu-card button,
+.btn-tambah,
+.btn-add {
   width: 100%;
-  background: #eeeeee;
-  color: #111827;
+  margin-top: auto;
+  padding: 12px 10px;
+  color: white;
+  background: linear-gradient(135deg, #f97316, #dc580c);
   border: none;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
-  font-size: 14px;
+  border-radius: 11px;
+  font-size: 13px;
   font-weight: bold;
-  transition: 0.2s;
+  box-shadow: 0 5px 12px rgba(249,115,22,0.18);
 }
 
 .menu-card button:hover {
-  background: #dedede;
+  background: linear-gradient(135deg, #ea580c, #bd4408);
+  transform: translateY(-2px);
 }
 
-/* Jika tombol menggunakan class ini */
-
-.btn-tambah,
-.btn-add {
-  background: #eeeeee;
-  color: #111827;
+.menu-card button:active {
+  transform: scale(0.97);
 }
 
-.btn-tambah:hover,
-.btn-add:hover {
-  background: #dedede;
-}
-
-
-/* =====================================
-   7. KERANJANG BELANJA
-===================================== */
+/* KERANJANG DAN SUMMARY */
 
 .keranjang-box,
 .summary-box,
 .panel {
-  background: white;
+  background: rgba(255,255,255,0.94);
   padding: 22px;
-  border-radius: 14px;
+  border: 1px solid #f0e4d5;
+  border-radius: 19px;
   margin-bottom: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  box-shadow: 0 8px 23px rgba(65,43,22,0.06);
 }
 
 .keranjang-box h3,
 .summary-box h3 {
-  margin-bottom: 15px;
+  color: var(--brown);
+  margin-bottom: 13px;
+}
+
+.cart-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+  font-weight: bold;
 }
 
 .keranjang-kosong,
 .loading-text {
-  color: #94a3b8;
+  color: #9b8d7d;
   padding: 12px 0;
 }
 
@@ -256,7 +436,7 @@ body {
   align-items: center;
   gap: 12px;
   padding: 13px 0;
-  border-bottom: 1px solid #e2e8f0;
+  border-bottom: 1px solid #f0e6da;
 }
 
 .item-kanan {
@@ -266,64 +446,90 @@ body {
 }
 
 .item-kanan small {
-  color: #64748b;
+  color: #938474;
   font-size: 12px;
 }
 
+/* PROMOSI */
 
-/* =====================================
-   8. TOTAL TAGIHAN
-===================================== */
+.info-promosi {
+  margin-top: 16px;
+  padding: 13px;
+  border-radius: 12px;
+  background: #fff5e6;
+  border: 1px solid #ffdbad;
+  color: #ad5414;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* TOTAL TAGIHAN */
+
+.rincian-tagihan {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  margin: 16px 0;
+}
+
+.rincian-tagihan div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.rincian-tagihan span {
+  color: #8a7c6c;
+  font-size: 14px;
+}
+
+.rincian-tagihan strong {
+  color: var(--brown);
+}
 
 .total-teks {
-  font-size: 29px;
-  font-weight: bold;
-  color: #f97316;
-  margin: 12px 0 20px;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--orange-dark);
+  padding-top: 15px;
+  margin: 10px 0 19px;
+  border-top: 1px dashed #e9d7c3;
+  overflow-wrap: anywhere;
 }
 
 .action-btns,
 .button-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 11px;
 }
 
 button {
   border: none;
-  padding: 11px 16px;
-  border-radius: 8px;
-  cursor: pointer;
+  padding: 12px 16px;
+  border-radius: 10px;
   font-size: 14px;
   font-weight: bold;
-  transition: 0.2s;
 }
 
-button:disabled {
-  opacity: 0.5;
-  cursor: not-allowed;
+.action-btns button {
+  flex: 1;
 }
 
-
-/* =====================================
-   9. TOMBOL BUAT QR
-   WARNA BIRU
-===================================== */
+/* TOMBOL QR */
 
 .btn-main {
-  background: #2563eb;
   color: white;
+  background: linear-gradient(135deg, #f97316, #d9570c);
+  box-shadow: 0 5px 13px rgba(249,115,22,0.2);
 }
 
 .btn-main:hover {
-  background: #1d4ed8;
+  filter: brightness(0.95);
+  transform: translateY(-2px);
 }
 
-
-/* =====================================
-   10. TOMBOL SIMPAN MENU
-   ORANYE MUDA
-===================================== */
+/* TOMBOL CRUD */
 
 .btn-primary {
   background: #fb923c;
@@ -331,74 +537,64 @@ button:disabled {
 }
 
 .btn-primary:hover {
-  background: #f97316;
+  background: #ea580c;
 }
 
-
-/* =====================================
-   11. TOMBOL RESET
-   WARNA MERAH
-===================================== */
-
 .btn-reset {
-  background: #ef4444;
+  background: #e44d4d;
   color: white;
 }
 
 .btn-reset:hover {
-  background: #dc2626;
+  background: #c93232;
 }
 
-.action-btns button {
-  flex: 1;
-}
-
-
-/* =====================================
-   12. QR PEMBAYARAN
-===================================== */
+/* QR PAYMENT */
 
 .qr-section {
   background: white;
   text-align: center;
   padding: 25px;
-  border-radius: 15px;
+  border: 1px solid #f0e4d5;
+  border-radius: 19px;
   margin-top: 20px;
-  box-shadow: 0 3px 12px rgba(0,0,0,0.05);
+  box-shadow: var(--shadow);
 }
 
 .qr-section h3 {
+  color: var(--brown);
   margin-bottom: 12px;
 }
 
 .id-label {
-  color: #64748b;
+  color: #8a7c6c;
   font-size: 13px;
 }
 
 #tx-id-display {
   overflow-wrap: anywhere;
   margin: 8px 0 15px;
+  color: var(--orange-dark);
 }
 
 .qr-wrapper {
   display: inline-block;
   background: white;
-  padding: 12px;
-  border: 1px solid #e2e8f0;
-  border-radius: 10px;
+  padding: 13px;
+  border: 1px solid #eadcc9;
+  border-radius: 14px;
   margin: 10px 0;
 }
 
 .status-box {
   padding: 13px;
-  border-radius: 9px;
+  border-radius: 11px;
   margin: 15px 0;
 }
 
 .status-pending {
-  background: #fef3c7;
-  color: #92400e;
+  background: #fff3d4;
+  color: #925c12;
 }
 
 .status-success {
@@ -407,14 +603,11 @@ button:disabled {
 }
 
 .qr-info {
-  color: #64748b;
+  color: #897969;
   font-size: 13px;
 }
 
-
-/* =====================================
-   13. NOTIFIKASI
-===================================== */
+/* NOTIFIKASI */
 
 .notifikasi {
   position: fixed;
@@ -423,9 +616,9 @@ button:disabled {
   width: min(350px, calc(100% - 40px));
   background: white;
   padding: 22px;
-  border-radius: 13px;
+  border-radius: 16px;
   text-align: center;
-  box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+  box-shadow: 0 10px 35px rgba(0,0,0,0.22);
   z-index: 1000;
   border-top: 5px solid #22c55e;
 }
@@ -440,13 +633,10 @@ button:disabled {
   margin: 10px 0;
 }
 
-
-/* =====================================
-   14. FORM CRUD
-===================================== */
+/* FORM CRUD */
 
 .description {
-  color: #64748b;
+  color: #897969;
   font-size: 14px;
   margin-bottom: 18px;
 }
@@ -467,39 +657,42 @@ button:disabled {
 .panel select {
   width: 100%;
   padding: 12px;
-  border: 1px solid #cbd5e1;
-  border-radius: 8px;
+  border: 1px solid #e8d8c6;
+  border-radius: 10px;
   font-size: 14px;
-  background: white;
+  background: #fffdf9;
   outline: none;
 }
 
 .panel input:focus,
 .panel select:focus {
-  border-color: #f97316;
-  box-shadow: 0 0 0 2px rgba(249,115,22,0.1);
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px rgba(249,115,22,0.10);
 }
 
 .panel input[type="file"] {
   padding: 10px;
 }
 
+.panel h2,
+.subheading {
+  color: var(--orange-dark);
+  margin-bottom: 15px;
+}
 
-/* =====================================
-   15. PREVIEW GAMBAR
-===================================== */
+/* PREVIEW GAMBAR */
 
 .preview-box {
   padding: 12px;
-  background: #f8fafc;
-  border-radius: 10px;
-  border: 1px solid #e2e8f0;
+  background: #fff8ef;
+  border-radius: 12px;
+  border: 1px solid #f0dfca;
 }
 
 .preview-box p {
   margin-bottom: 10px;
   font-size: 13px;
-  color: #64748b;
+  color: #897969;
 }
 
 .preview-box img {
@@ -507,34 +700,20 @@ button:disabled {
   max-width: 220px;
   max-height: 180px;
   object-fit: contain;
-  border-radius: 8px;
+  border-radius: 9px;
 }
 
-
-/* =====================================
-   16. DATA CRUD
-   TEMA TETAP ORANYE
-===================================== */
-
-.panel h2 {
-  color: #ea580c;
-  margin-bottom: 15px;
-}
-
-.subheading {
-  margin: 25px 0 12px;
-  color: #ea580c;
-}
+/* DATA CRUD */
 
 .data-card {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 12px;
-  background: #fffaf5;
-  border: 1px solid #fed7aa;
-  border-left: 4px solid #f97316;
-  border-radius: 10px;
+  background: #fffaf3;
+  border: 1px solid #f1dfc9;
+  border-left: 4px solid var(--orange);
+  border-radius: 12px;
   padding: 14px;
   margin-bottom: 12px;
   overflow-wrap: anywhere;
@@ -542,13 +721,13 @@ button:disabled {
 
 .data-card p {
   margin-top: 5px;
-  color: #475569;
+  color: #655546;
 }
 
 .data-card small {
   display: block;
   margin: 7px 0;
-  color: #64748b;
+  color: #897969;
 }
 
 .data-card .menu-image {
@@ -557,6 +736,7 @@ button:disabled {
   height: 80px;
   object-fit: cover;
   margin-bottom: 10px;
+  border-radius: 9px;
 }
 
 .data-card button {
@@ -565,238 +745,10 @@ button:disabled {
 }
 
 .section-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 10px;
+  margin-bottom: 15px;
 }
 
-
-/* =====================================
-   17. RESPONSIVE HP
-===================================== */
-
-@media (max-width: 600px) {
-
-  .container {
-    padding: 12px;
-  }
-
-  .header,
-  .topbar {
-    padding: 16px;
-  }
-
-  .header h1,
-  .topbar h1 {
-    font-size: 21px;
-  }
-
-  .saldo-box {
-    padding: 19px;
-  }
-
-  .saldo-box h2 {
-    font-size: 27px;
-  }
-
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-
-  .menu-card {
-    padding: 10px;
-  }
-
-  .menu-image {
-    height: 110px;
-  }
-
-  .keranjang-box,
-  .summary-box,
-  .panel {
-    padding: 16px;
-  }
-
-  .total-teks {
-    font-size: 25px;
-  }
-
-  .data-card {
-    align-items: flex-start;
-  }
-
-  .data-card button {
-    padding: 9px 11px;
-  }
-
-}
-
-/* TOMBOL TAMBAH MENU - HIJAU */
-.menu-card button {
-  width: 100%;
-  padding: 8px 12px;
-  font-size: 13px;
-  border-radius: 8px;
-  background: #16a34a;
-  color: white;
-  font-weight: bold;
-}
-
-.menu-card button:hover {
-  background: #15803d !important;
-}
-
-.menu-card button:active {
-  transform: scale(0.97);
-}
- 
-/* =====================================
-   CARD MENU AGAR RAPI DAN SEJAJAR
-===================================== */
-
-.menu-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  align-items: stretch;
-}
-
-.menu-card {
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-width: 0;
-  padding: 12px;
-  background: white;
-  border-radius: 20px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.06);
-  text-align: center;
-}
-
-/* Ukuran gambar seragam */
-.menu-card .menu-image {
-  width: 100%;
-  height: 170px;
-  object-fit: contain;
-  margin-bottom: 12px;
-  border-radius: 12px;
-}
-
-/* Nama produk */
-.menu-card h3 {
-  min-height: 54px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  font-size: 17px;
-  line-height: 1.4;
-  margin: 5px 0;
-}
-
-/* Harga sejajar */
-.menu-card p {
-  min-height: 32px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: #f97316;
-  font-size: 17px;
-  font-weight: bold;
-  margin: 5px 0 12px;
-}
-
-/* Tombol selalu di bawah */
-.menu-card button {
-  width: 100%;
-  margin-top: auto;
-  padding: 10px 12px;
-  background: #16a34a !important;
-  color: white !important;
-  border-radius: 9px;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-/* Tampilan HP */
-@media (max-width: 600px) {
-  .menu-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
-  }
-
-  .menu-card {
-    padding: 10px;
-  }
-
-  .menu-card .menu-image {
-    height: 150px;
-  }
-
-  .menu-card h3 {
-    min-height: 55px;
-    font-size: 16px;
-  }
-}
-
-/* =====================================
-   18. STOK PRODUK
-===================================== */
-
-.stok-menu {
-  display: block;
-  color: #64748b;
-  font-size: 13px;
-  margin: 5px 0 10px;
-}
-
-
-/* =====================================
-   19. RINCIAN TAGIHAN
-===================================== */
-
-.rincian-tagihan {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  margin: 15px 0;
-}
-
-.rincian-tagihan div {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-}
-
-.rincian-tagihan span {
-  color: #64748b;
-}
-
-.rincian-tagihan strong {
-  color: #334155;
-}
-
-
-/* =====================================
-   20. INFORMASI PROMOSI
-===================================== */
-
-.info-promosi {
-  margin-top: 15px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
-  color: #c2410c;
-  font-size: 14px;
-  font-weight: bold;
-}
-
-
-/* =====================================
-   21. DASHBOARD LAPORAN
-===================================== */
+/* DASHBOARD LAPORAN */
 
 .laporan-panel {
   margin-top: 25px;
@@ -816,76 +768,386 @@ button:disabled {
 
 .filter-laporan select {
   padding: 12px;
-  border: 1px solid #fed7aa;
-  border-radius: 9px;
+  border: 1px solid #ead5bd;
+  border-radius: 10px;
   background: white;
   font-size: 14px;
 }
 
 .filter-laporan select:focus {
   outline: none;
-  border-color: #f97316;
+  border-color: var(--orange);
 }
 
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 12px;
+  margin-bottom: 22px;
 }
 
 .dashboard-card {
   padding: 16px;
-  border-radius: 12px;
-  background: #fff7ed;
-  border: 1px solid #fed7aa;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #fffaf2, #ffefd9);
+  border: 1px solid #f1dfc8;
   display: flex;
   flex-direction: column;
   gap: 8px;
 }
 
 .dashboard-card span {
-  color: #64748b;
+  color: #897969;
   font-size: 13px;
 }
 
 .dashboard-card strong {
-  color: #ea580c;
+  color: var(--orange-dark);
   font-size: 18px;
   overflow-wrap: anywhere;
 }
 
-.subheading {
-  margin: 25px 0 12px;
-  color: #ea580c;
+.produk-laporan {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0e6da;
 }
 
+.produk-laporan:last-child {
+  border-bottom: none;
+}
 
-/* =====================================
-   22. RESPONSIVE DASHBOARD
-===================================== */
+.produk-laporan strong {
+  color: var(--orange-dark);
+  text-align: right;
+}
 
-@media (max-width: 400px) {
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 22px 10px 8px;
+  color: #897969;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.footer span {
+  color: var(--orange-dark);
+  font-weight: 900;
+}
+
+.footer p {
+  margin-top: 5px;
+  font-size: 10px;
+  letter-spacing: 0.3px;
+}
+
+/* TABEL */
+
+.tabel-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.tabel-riwayat {
+  width: 100%;
+  min-width: 480px;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+}
+
+.tabel-riwayat th,
+.tabel-riwayat td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #f0e6da;
+  white-space: nowrap;
+}
+
+.tabel-riwayat th {
+  background: #fff2df;
+  color: #98501b;
+}
+
+.status-riwayat {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.status-terbayar {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.status-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-lain {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+/* RESPONSIVE TABLET DAN HP */
+
+@media (max-width: 700px) {
+  .container {
+    width: calc(100% - 18px);
+    padding: 14px;
+    margin: 10px auto;
+    border-radius: 21px;
+  }
+
+  .header,
+  .topbar {
+    padding: 17px;
+    border-radius: 15px;
+  }
+
+  .header h1,
+  .topbar h1 {
+    font-size: 21px;
+  }
+
+  .header p,
+  .topbar p {
+    font-size: 12px;
+  }
+
+  .hero-banner {
+    min-height: 190px;
+    border-radius: 17px;
+  }
+
+  .hero-overlay {
+    padding: 17px;
+  }
+
+  .hero-overlay p {
+    font-size: 12px;
+  }
+
+  .saldo-box {
+    padding: 19px;
+    border-radius: 17px;
+  }
+
+  .saldo-box h2 {
+    font-size: 28px;
+  }
+
+  .navigasi-kelola {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .btn-kelola {
+    padding: 12px 8px;
+    font-size: 12px;
+    text-align: center;
+  }
+
+  .judul-menu {
+    font-size: 19px;
+  }
+
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .menu-card {
+    padding: 10px;
+    border-radius: 16px;
+  }
+
+  .menu-card .menu-image {
+    height: 135px;
+  }
+
+  .menu-card h3 {
+    min-height: 48px;
+    font-size: 14px;
+  }
+
+  .menu-card p {
+    font-size: 16px;
+  }
+
+  .menu-card button {
+    padding: 11px 6px;
+    font-size: 12px;
+  }
+
+  .keranjang-box,
+  .summary-box,
+  .panel {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .total-teks {
+    font-size: 26px;
+  }
 
   .dashboard-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
   }
 
   .dashboard-card {
     padding: 13px;
   }
 
+  .dashboard-card strong {
+    font-size: 16px;
+  }
+
+  .data-card {
+    align-items: flex-start;
+  }
+
+  .data-card button {
+    padding: 9px 11px;
+  }
 }
- .btn-kelola {
-  display: inline-block;
-  padding: 10px 16px;
-  margin: 10px 0;
-  background: #f97316;
-  color: white;
-  text-decoration: none;
-  border-radius: 10px;
-  font-weight: bold;
+
+@media (max-width: 380px) {
+  .container {
+    padding: 10px;
+  }
+
+  .menu-card .menu-image {
+    height: 110px;
+  }
+
+  .menu-card h3 {
+    font-size: 13px;
+  }
+
+  .menu-card p {
+    font-size: 14px;
+  }
+
+  .dashboard-card {
+    padding: 11px;
+  }
+
+  .dashboard-card strong {
+    font-size: 14px;
+  }
+
+  .status-online {
+    font-size: 10px;
+    padding: 6px 8px;
+  }
+}
+/* =========================================
+   FINAL TOUCH - ORANGE PREMIUM ✨
+   ========================================= */
+
+/* HEADER COKELAT MENJADI ORANYE */
+.header,
+.topbar {
+  background: linear-gradient(
+    135deg,
+    #c2410c,
+    #f97316,
+    #fb923c
+  ) !important;
+
+  border: 1px solid rgba(255,255,255,0.35);
+  box-shadow:
+    0 10px 30px rgba(249,115,22,0.25),
+    inset 0 1px 0 rgba(255,255,255,0.25);
+}
+
+.header-label,
+.header h1,
+.topbar h1 {
+  color: #ffffff;
+}
+
+.header p,
+.topbar p {
+  color: #fff0df;
+}
+
+/* TOMBOL KELOLA DAN ANALISA */
+.btn-kelola {
+  background: linear-gradient(
+    135deg,
+    #f97316,
+    #ea580c
+  ) !important;
+
+  color: #ffffff !important;
+  border: 1px solid rgba(255,255,255,0.45);
+
+  box-shadow:
+    0 6px 18px rgba(249,115,22,0.25);
 }
 
 .btn-kelola:hover {
-  background: #ea580c;
+  background: linear-gradient(
+    135deg,
+    #fb923c,
+    #f97316
+  ) !important;
+
+  color: #ffffff !important;
+  transform: translateY(-3px);
+  box-shadow:
+    0 9px 24px rgba(249,115,22,0.35);
+}
+
+/* BANNER TOKO LEBIH TERANG */
+.hero-banner {
+  background:
+    linear-gradient(
+      0deg,
+      rgba(34,19,10,0.55),
+      rgba(255,255,255,0.03) 100%
+    ),
+    url("gambar.jpg") center / cover no-repeat !important;
+
+  box-shadow:
+    0 0 20px rgba(255,220,170,0.35),
+    0 12px 30px rgba(255,180,90,0.25);
+}
+
+/* CAHAYA LEMBUT DI BANNER */
+.hero-banner::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background: linear-gradient(
+    120deg,
+    rgba(255,255,255,0.20),
+    transparent 55%,
+    rgba(255,190,100,0.15)
+  );
+
+  pointer-events: none;
+}
+
+.hero-overlay {
+  position: relative;
+  z-index: 1;
+}
+
+/* EFEK CAHAYA PADA CARD TOKO */
+.container {
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.23),
+    0 0 35px rgba(255,225,180,0.18);
 }

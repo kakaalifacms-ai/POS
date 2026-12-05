@@ -1,114 +1,150 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasir Cemerlang</title>
+  <meta name="theme-color" content="#21170f">
+  <title>Kasir Kakaalifacms</title>
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
-
-<div class="container">
-
-  <header class="header">
-    <div>
-      <h1>🛒 Kasir Kakaalifacms</h1>
-      <p>Sistem Kasir Digital dan Pembayaran QR</p>
+  
+  <div class="container">
+    
+    <header class="header">
+      <div>
+        <h1>🛒 Kasir Kakaalifacms</h1>
+        <p>Sistem Kasir Digital dan Pembayaran QR</p>
+      </div>
+      <span class="status-online">● Aktif</span>
+    </header>
+    
+    <!-- BANNER TOKO -->
+    <section class="hero-banner">
+      <div class="hero-overlay">
+        <span class="hero-tag">SELAMAT DATANG DI TOKO KAMI</span>
+        <h2>📚✏️ Toko Alat Tulis &amp; Perlengkapan Belajar</h2>
+        <p>Lengkapi kebutuhan belajar dengan mudah dan praktis</p>
+      </div>
+    </section>
+    
+    <!-- SALDO KASIR -->
+    <section class="saldo-box">
+      <div class="saldo-header">
+        <span>💳 Saldo Kasir</span>
+        <span class="saldo-status">● Aktif</span>
+      </div>
+      
+      <h2 id="saldo-kasir">Rp0</h2>
+      
+      <div class="saldo-footer">
+        <span>📈 Total Pemasukan</span>
+        <strong id="total-pemasukan">Rp0</strong>
+      </div>
+    </section>
+    
+    <!-- NAVIGASI -->
+    <nav class="navigasi-kelola">
+      <a href="kelola.html" class="btn-kelola">⚙️ Kelola Menu</a>
+      <a href="analisa.html" class="btn-kelola">📊 Analisa Dashboard</a>
+    </nav>
+    
+    <!-- MENU -->
+    <div class="judul-menu-wrapper">
+      <div>
+        <span class="section-label">KOLEKSI PRODUK</span>
+        <h3 class="judul-menu">📚 Daftar Menu</h3>
+      </div>
+      <span class="menu-caption">Pilih produk</span>
     </div>
-    <span class="status-online">● Aktif</span>
-  </header>
-
-  <section class="saldo-box">
-    <div class="saldo-header">
-      <span>💳 Saldo Kasir</span>
-      <span class="saldo-status">● Aktif</span>
+    
+    <div id="menu-grid" class="menu-grid">
+      <p class="keranjang-kosong">Memuat menu...</p>
     </div>
-
-    <h2 id="saldo-kasir">Rp0</h2>
-
-    <div class="saldo-footer">
-      <span>📈 Total Pemasukan</span>
-      <strong id="total-pemasukan">Rp0</strong>
-    </div>
-  </section>
-
-<a href="kelola.html" class="btn-kelola">
-  ⚙️ Kelola Menu
-</a>
-
-<a href="analisa.html" class="btn-kelola">
-  📊 Analisa Dashboard
-</a>
-
-  <h3 class="judul-menu">📚✏️ Toko Alat Tulis & Perlengkapan Belajar</h3>
-
-  <div id="menu-grid" class="menu-grid">
-    <p class="keranjang-kosong">Memuat menu...</p>
+    
+    <!-- KERANJANG -->
+    <section class="keranjang-box">
+      <div class="section-heading">
+        <div>
+          <span class="section-label">PESANAN ANDA</span>
+          <h3>🛒 Keranjang Belanja</h3>
+        </div>
+        <span class="cart-label">SHOPPING CART</span>
+      </div>
+      
+      <div id="daftar-keranjang">
+        <p class="keranjang-kosong">Belum ada pesanan.</p>
+      </div>
+      
+      <div id="info-promosi" class="info-promosi">
+        🎁 Beli minimal 10 barang, diskon otomatis 10%.
+      </div>
+    </section>
+    
+    <!-- TOTAL TAGIHAN -->
+    <section class="summary-box">
+      <span class="section-label">RINGKASAN PEMBAYARAN</span>
+      <h3>Total Tagihan</h3>
+      
+      <div class="rincian-tagihan">
+        <div>
+          <span>Subtotal</span>
+          <strong id="subtotal-harga">Rp0</strong>
+        </div>
+        
+        <div>
+          <span>Diskon</span>
+          <strong id="diskon-harga">Rp0</strong>
+        </div>
+      </div>
+      
+      <div id="total-harga" class="total-teks">Rp0</div>
+      
+      <div class="action-btns">
+        <button id="btn-bayar" class="btn-main" disabled onclick="buatTransaksiQR()">
+          Buat QR
+        </button>
+        
+        <button id="btn-reset" class="btn-reset" onclick="resetKeranjang()">
+          Reset
+        </button>
+      </div>
+    </section>
+    
+    <!-- PEMBAYARAN QR -->
+    <section id="qr-section" class="qr-section hidden">
+      <span class="section-label">SECURE QR PAYMENT</span>
+      <h3>📱 Pembayaran QR</h3>
+      
+      <p class="id-label">ID Transaksi</p>
+      <h3 id="tx-id-display">-</h3>
+      
+      <div class="qr-wrapper">
+        <canvas id="qr-canvas"></canvas>
+      </div>
+      
+      <div id="status-box" class="status-box status-pending">
+        ⏳ <strong id="status-teks">Menunggu pembayaran...</strong>
+      </div>
+      
+      <p class="qr-info">
+        QR ini berisi ID transaksi untuk konfirmasi pembayaran.
+      </p>
+    </section>
+    
+    <footer class="footer">
+      <span>✦ KASIR KAKAALIFACMS ✦</span>
+      <p>Digital cashier • Smart business • Better service</p>
+    </footer>
+    
   </div>
-
-  <section class="keranjang-box">
-    <h3>🛒 Keranjang Belanja</h3>
-
-    <div id="daftar-keranjang">
-      <p class="keranjang-kosong">Belum ada pesanan.</p>
-    </div>
-
-    <div id="info-promosi" class="info-promosi">
-      🎁 Beli minimal 10 barang, diskon otomatis 10%.
-    </div>
-  </section>
-
-  <section class="summary-box">
-    <h3>Total Tagihan</h3>
-
-    <div class="rincian-tagihan">
-      <div>
-        <span>Subtotal</span>
-        <strong id="subtotal-harga">Rp0</strong>
-      </div>
-
-      <div>
-        <span>Diskon</span>
-        <strong id="diskon-harga">Rp0</strong>
-      </div>
-    </div>
-
-    <div id="total-harga" class="total-teks">Rp0</div>
-
-    <div class="action-btns">
-      <button id="btn-bayar" class="btn-main" disabled onclick="buatTransaksiQR()">
-        Buat QR
-      </button>
-
-      <button id="btn-reset" class="btn-reset" onclick="resetKeranjang()">
-        Reset
-      </button>
-    </div>
-  </section>
-
-  <section id="qr-section" class="qr-section hidden">
-    <h3>📱 Pembayaran QR</h3>
-
-    <p class="id-label">ID Transaksi</p>
-    <h3 id="tx-id-display">-</h3>
-
-    <div class="qr-wrapper">
-      <canvas id="qr-canvas"></canvas>
-    </div>
-
-    <div id="status-box" class="status-box status-pending">
-      ⏳ <strong id="status-teks">Menunggu pembayaran...</strong>
-    </div>
-
-    <p class="qr-info">
-      QR ini berisi ID transaksi untuk konfirmasi pembayaran.
-    </p>
-  </section>
-
-</div>
-
-<div id="notifikasi-kasir" class="notifikasi hidden"></div>
-
-<script type="module" src="main.js"></script>
+  
+  <div id="notifikasi-kasir" class="notifikasi hidden"></div>
+  
+  <script type="module" src="main.js"></script>
+  
 </body>
+
 </html>
