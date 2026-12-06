@@ -1135,6 +1135,45 @@ button {
 }
  
 
+/* =====================================
+   LIQUID RAINBOW - LIGHT EDITION 🌈
+===================================== */
+
+body {
+  background: linear-gradient(
+    120deg,
+    #CD2323,
+    #FF7A1A,
+    #F8FF00,
+    #30FF1A,
+    #00C80A,
+    #05E5FF,
+    #0072A1,
+    #0702A7,
+    #1D21FF
+  );
+
+  background-size: 300% 300%;
+  animation: liquidRainbow 15s ease infinite;
+  min-height: 100vh;
+  position: relative;
+}
+
+/* ANIMASI WARNA BELAKANG */
+@keyframes liquidRainbow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
 
 
 
