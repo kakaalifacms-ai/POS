@@ -1,3 +1,4 @@
+
 // ==========================================
 // 1. IMPORT FIREBASE DAN QR CODE
 // ==========================================
@@ -41,7 +42,6 @@ const db = getFirestore(app);
 
 const saldoRef = doc(db, "pengaturan", "saldoKasirKaka");
 const menuRef = collection(db, "menu_kaka");
-const transaksiRef = collection(db, "transaksi");
 
 
 // ==========================================
@@ -122,6 +122,11 @@ function renderMenu() {
 
   const area = document.getElementById("menu-grid");
 
+  if (!area) {
+    console.error("Elemen menu-grid tidak ditemukan.");
+    return;
+  }
+
   area.innerHTML = "";
 
   if (dataMenuTerbaru.length === 0) {
@@ -164,7 +169,11 @@ function renderMenu() {
     const tombol = document.createElement("button");
     tombol.type = "button";
     tombol.textContent = stok > 0 ? "+ Tambah" : "Stok habis";
-    tombol.disabled = stok <= 0 || Boolean(trxIdSekarang) || prosesSedangBerjalan;
+
+    tombol.disabled =
+      stok <= 0 ||
+      Boolean(trxIdSekarang) ||
+      prosesSedangBerjalan;
 
     tombol.addEventListener("click", () => {
       tambahKeKeranjang(item);
@@ -226,6 +235,8 @@ function notifikasiPembayaran(total, idTransaksi) {
 
   const notifikasi = document.getElementById("notifikasi-kasir");
 
+  if (!notifikasi) return;
+
   notifikasi.innerHTML = `
     <div style="font-size:40px;">✅</div>
     <h3>PEMBAYARAN BERHASIL!</h3>
@@ -283,6 +294,12 @@ function hitungTagihan() {
 function renderKeranjang() {
 
   const area = document.getElementById("daftar-keranjang");
+
+  if (!area) {
+    console.error("Elemen daftar-keranjang tidak ditemukan.");
+    return;
+  }
+
   const daftar = Object.values(keranjang);
 
   if (daftar.length === 0) {
@@ -342,7 +359,9 @@ function renderKeranjang() {
       : `🎁 Tambah ${10 - jumlahBarang} barang lagi untuk diskon 10%.`;
 
   document.getElementById("btn-bayar").disabled =
-    totalHarga <= 0 || Boolean(trxIdSekarang) || prosesSedangBerjalan;
+    totalHarga <= 0 ||
+    Boolean(trxIdSekarang) ||
+    prosesSedangBerjalan;
 
 }
 
@@ -567,7 +586,6 @@ async function prosesPembayaranLunas(trxId) {
       throw new Error("Data barang transaksi kosong.");
     }
 
-    // Baca semua dokumen produk dahulu.
     const produkUntukDiproses = [];
 
     for (const item of daftarItem) {
@@ -600,7 +618,6 @@ async function prosesPembayaranLunas(trxId) {
 
     }
 
-    // Baca saldo sebelum menulis data.
     const saldoSnapshot = await transaction.get(saldoRef);
 
     const saldoLama = saldoSnapshot.exists()
@@ -618,7 +635,6 @@ async function prosesPembayaranLunas(trxId) {
       throw new Error("Data saldo tidak valid.");
     }
 
-    // Hitung modal barang.
     const totalModal = daftarItem.reduce((hasil, item) => {
 
       return hasil +
@@ -629,7 +645,6 @@ async function prosesPembayaranLunas(trxId) {
 
     const keuntungan = total - totalModal;
 
-    // Kurangi stok.
     produkUntukDiproses.forEach(produk => {
 
       transaction.update(produk.refMenu, {
@@ -639,7 +654,6 @@ async function prosesPembayaranLunas(trxId) {
 
     });
 
-    // Tambahkan saldo dan pemasukan.
     transaction.set(saldoRef, {
 
       saldo: saldoLama + total,
@@ -648,7 +662,6 @@ async function prosesPembayaranLunas(trxId) {
 
     }, { merge: true });
 
-    // Tandai transaksi sudah diproses.
     transaction.update(refTrx, {
 
       saldoDiproses: true,
@@ -742,148 +755,5 @@ function listenStatusPembayaran(trxId) {
   }, (error) => {
     console.error("Listener pembayaran gagal:", error);
   });
-
-}
-
-
-// ==========================================
-// 18. LAPORAN PENJUALAN
-// ==========================================
-
-let semuaTransaksiKaka = [];
-
-onSnapshot(transaksiRef, (snapshot) => {
-
-  semuaTransaksiKaka = snapshot.docs
-    .map(dokumen => ({
-      id: dokumen.id,
-      ...dokumen.data()
-    }))
-    .filter(item =>
-      item.pemilikKasir === "kaka" &&
-      item.status === "terbayar" &&
-      item.saldoDiproses === true &&
-      item.stokDiproses === true
-    );
-
-  renderLaporan();
-
-}, (error) => {
-  console.error("Gagal mengambil laporan:", error);
-});
-
-
-// ==========================================
-// 19. FILTER PERIODE LAPORAN
-// ==========================================
-
-document.getElementById("filter-periode")
-  .addEventListener("change", renderLaporan);
-
-
-function renderLaporan() {
-
-  const periode =
-    document.getElementById("filter-periode").value;
-
-  const sekarang = new Date();
-  const awal = new Date(sekarang);
-
-  if (periode === "hari") {
-    awal.setHours(0, 0, 0, 0);
-  }
-
-  if (periode === "minggu") {
-    awal.setDate(awal.getDate() - 6);
-    awal.setHours(0, 0, 0, 0);
-  }
-
-  if (periode === "bulan") {
-    awal.setDate(awal.getDate() - 29);
-    awal.setHours(0, 0, 0, 0);
-  }
-
-  const transaksi = semuaTransaksiKaka.filter(item => {
-
-    if (periode === "semua") return true;
-
-    const waktu = Number(item.waktuSaldoMasuk || item.waktuBuat || 0);
-
-    return waktu >= awal.getTime();
-
-  });
-
-  let totalPenjualan = 0;
-  let totalModal = 0;
-  let totalKeuntungan = 0;
-
-  const produkTerjual = {};
-
-  transaksi.forEach(item => {
-
-    totalPenjualan += Number(item.total || 0);
-    totalModal += Number(item.totalModal || 0);
-    totalKeuntungan += Number(item.keuntungan || 0);
-
-    (item.items || []).forEach(produk => {
-
-      if (!produkTerjual[produk.nama]) {
-        produkTerjual[produk.nama] = {
-          jumlah: 0,
-          penjualan: 0
-        };
-      }
-
-      produkTerjual[produk.nama].jumlah +=
-        Number(produk.jumlah || 0);
-
-      produkTerjual[produk.nama].penjualan +=
-        Number(produk.harga || 0) *
-        Number(produk.jumlah || 0);
-
-    });
-
-  });
-
-  const margin = totalPenjualan > 0
-    ? (totalKeuntungan / totalPenjualan) * 100
-    : 0;
-
-  document.getElementById("laporan-transaksi").innerText =
-    transaksi.length;
-
-  document.getElementById("laporan-penjualan").innerText =
-    formatRupiah(totalPenjualan);
-
-  document.getElementById("laporan-modal").innerText =
-    formatRupiah(totalModal);
-
-  document.getElementById("laporan-keuntungan").innerText =
-    formatRupiah(totalKeuntungan);
-
-  document.getElementById("laporan-margin").innerText =
-    margin.toFixed(1) + "%";
-
-  const area = document.getElementById("laporan-produk");
-
-  const daftarProduk = Object.entries(produkTerjual);
-
-  if (daftarProduk.length === 0) {
-    area.innerHTML =
-      '<p class="keranjang-kosong">Belum ada penjualan pada periode ini.</p>';
-    return;
-  }
-
-  area.innerHTML = daftarProduk.map(([nama, data]) => `
-
-    <div class="data-card">
-      <div>
-        <h3>${nama}</h3>
-        <p>Terjual: ${data.jumlah} barang</p>
-        <small>Penjualan kotor produk: ${formatRupiah(data.penjualan)}</small>
-      </div>
-    </div>
-
-  `).join("");
 
 }
