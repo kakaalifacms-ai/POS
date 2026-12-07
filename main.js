@@ -19,21 +19,24 @@ import {
 import QRCode from "https://esm.sh/qrcode@1.5.3";
 
 
-// ==========================================
-// 2. FIREBASE CONFIG
-// ==========================================
+
+ // ==========================================
+ // 2. FIREBASE CONFIG - MILIK KAKA
+ // ==========================================
 
 const firebaseConfig = {
-  apiKey: "GUNAKAN_API_KEY_FIREBASE_GURU_YANG_VALID",
-  authDomain: "rpl25-b6db4.firebaseapp.com",
-  projectId: "rpl25-b6db4",
-  storageBucket: "rpl25-b6db4.firebasestorage.app",
-  messagingSenderId: "643920833293",
-  appId: "1:643920833293:web:f5ac7fdc746e4e410d5e44"
+  apiKey: "AIzaSyC_1XwbW-9zcNkRJXIQr4N1GgAyzQr6O2g",
+  authDomain: "uasgenap2026-549f7.firebaseapp.com",
+  projectId: "uasgenap2026-549f7",
+  storageBucket: "uasgenap2026-549f7.firebasestorage.app",
+  messagingSenderId: "560108074909",
+  appId: "1:560108074909:web:50c7719780334c88bee174",
+  measurementId: "G-E2WG6980GN"
 };
 
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+
 
 
 // ==========================================
